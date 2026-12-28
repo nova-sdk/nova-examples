@@ -2,6 +2,7 @@
 
 from nova.mvvm.trame_binding import TrameBinding
 from nova.trame import ThemedApp
+from nova.trame.view.components import TabHelper
 from trame.widgets import client
 from trame.widgets import vuetify3 as vuetify
 
@@ -27,16 +28,13 @@ class App(ThemedApp):
         self.create_ui()
 
     def create_ui(self) -> None:
-        with super().create_ui() as layout:
-            with layout.pre_content:
-                with client.DeepReactive("view_state"):
-                    with vuetify.VTabs(v_model="view_state.active_tab", classes="pl-8"):
-                        vuetify.VTab("Input", value=0)
-                        vuetify.VTab("Statistics", value=1)
-
-            with layout.content:
-                InputTab(v_if="view_state.active_tab == 0")
-                StatsTab(v_if="view_state.active_tab == 1")
+        with super().create_ui():
+            TabHelper(
+                [{"name": "Input", "content": InputTab}, {"name": "Statistics", "content": StatsTab}],
+                v_model="view_state.active_tab",
+                use_app_layout=True,
+                classes="pl-4",
+            )
 
     def create_vm(self) -> None:
         binding = TrameBinding(self.state)
