@@ -3,8 +3,6 @@
 from nova.mvvm.trame_binding import TrameBinding
 from nova.trame import ThemedApp
 from nova.trame.view.components import TabHelper
-from trame.widgets import client
-from trame.widgets import vuetify3 as vuetify
 
 from ..model import InputModel, StatsModel
 from ..view_model import InputViewModel, MainViewModel, StatsViewModel
