@@ -40,6 +40,8 @@ This repository contains examples of how to build application functionalities in
     * `Visualization` `Advanced Graphics`
 18. [Synchronizing changes between tabs](examples/multitab)
     * `Events`
+19. [Running a background task with progress updates](examples/background_worker)
+    * `Asynchronous`
 
 We also provide examples that take advantage of ORNL resources:
 
