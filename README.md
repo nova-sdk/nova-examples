@@ -42,6 +42,8 @@ This repository contains examples of how to build application functionalities in
     * `Events`
 19. [Running a background task with progress updates](examples/background_worker)
     * `Asynchronous`
+20. [Creating resizable layouts](examples/resizable_layout)
+    * `Layouts`
 
 We also provide examples that take advantage of ORNL resources:
 
